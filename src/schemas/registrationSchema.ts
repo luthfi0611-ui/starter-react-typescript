@@ -20,20 +20,20 @@ export const registrationSchema = z.object({
     .min(3, "Nama lengkap minimal 3 karakter"),
 
   nis: z.coerce
-    .number({ invalid_type_error: "NIS wajib diisi dengan angka" })
+    .number({ error: "NIS wajib diisi dengan angka" })
     .min(100, "NIS minimal angka 100"),
 
   umur: z.coerce
-    .number({ invalid_type_error: "Umur wajib diisi dengan angka" })
+    .number({ error: "Umur wajib diisi dengan angka" })
     .min(15, "Umur minimal 15 tahun")
     .max(20, "Umur maksimal 20 tahun"),
 
   jenisKelamin: z.enum(["Laki-laki", "Perempuan"], {
-    errorMap: () => ({ message: "Wajib memilih jenis kelamin" }),
+    error: "Wajib memilih jenis kelamin",
   }),
 
   bidangSertifikasi: z.enum(BIDANG_OPTIONS, {
-    errorMap: () => ({ message: "Wajib memilih bidang sertifikasi" }),
+    error: "Wajib memilih bidang sertifikasi",
   }),
 
   tools: z
@@ -41,9 +41,7 @@ export const registrationSchema = z.object({
     .min(1, "Wajib mencentang minimal 1 tools yang dikuasai"),
 
   persetujuan: z.literal(true, {
-    errorMap: () => ({
-      message: "Wajib menyetujui tata tertib sebelum mendaftar",
-    }),
+    error: "Wajib menyetujui tata tertib sebelum mendaftar",
   }),
 });
 

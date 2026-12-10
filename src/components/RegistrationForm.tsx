@@ -16,7 +16,7 @@ export function RegistrationForm({ onSuccessSubmit }: Props) {
     register,
     handleSubmit,
     formState: { errors, isValid },
-  } = useForm<RegistrationFormData>({
+  } = useForm({
     resolver: zodResolver(registrationSchema),
     mode: "onChange",
     defaultValues: {
